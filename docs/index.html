@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>비밀번호 보호 사이트</title>
+  <style id="gate-css">
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#0d0d0f;color:#f3f1ee}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#2b1b18 0%,#0d0d0f 58%)}
+    .gate{width:min(100%,420px);padding:34px 28px 26px;border:1px solid #ffffff20;border-radius:18px;background:#17171beF;box-shadow:0 24px 80px #0009}
+    .mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4572e;color:white;font-size:22px;font-weight:900;margin-bottom:24px}
+    h1{font-size:24px;margin:0 0 8px;letter-spacing:-.4px}p{color:#b8b4b0;line-height:1.6;margin:0 0 22px;font-size:14px}
+    label{display:block;font-size:13px;margin-bottom:8px;color:#ddd}input{width:100%;height:48px;border:1px solid #ffffff35;border-radius:9px;background:#0d0d0f;color:#fff;padding:0 13px;font:inherit;font-size:16px;outline:none}
+    input:focus{border-color:#e4572e;box-shadow:0 0 0 3px #e4572e33}button{width:100%;height:48px;margin-top:14px;border:0;border-radius:9px;background:#e4572e;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+    .error{color:#ff9a8c;margin:12px 0 0;font-size:13px}.error[hidden]{display:none}.foot{display:block;text-align:center;color:#797570;margin-top:22px;font-size:12px}
+    @media(max-width:480px){body{padding:16px}.gate{padding:28px 22px 22px}}
+  </style>
+</head>
+<body>
+  <main class="gate">
+    <div class="mark" aria-hidden="true">●</div>
+    <h1>접속 비밀번호를 입력하세요</h1>
+    <p>보호된 사이트입니다. 계속하려면 비밀번호를 입력해 주세요.</p>
+    <form id="unlock-form">
+      <label for="site-password">접속 비밀번호</label>
+      <input id="site-password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button id="unlock-button" type="submit">사이트 열기</button>
+      <p class="error" id="unlock-error" role="alert" hidden>비밀번호가 올바르지 않거나 사이트를 불러오지 못했습니다. 다시 입력해 주세요.</p>
+    </form>
+    <span class="foot">비밀번호는 이 브라우저에서만 사용됩니다.</span>
+  </main>
+  <noscript>사이트를 열려면 JavaScript를 사용할 수 있어야 합니다.</noscript>
+  <script src="lock.js" defer></script>
+</body>
+</html>
